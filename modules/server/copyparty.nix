@@ -161,6 +161,8 @@
         "/home/yasiru/Videos/360:/360:rw"
         "/home/yasiru/Videos/channels:/channels:rw"
         "/mnt/ext/movies:/movies:rw"
+          "/mnt/ext/music-vid:/music:rw"
+            "/mnt/ext/tv:/tv:rw"
       ];
       environment = {
         PUID = "1000";
