@@ -14,7 +14,7 @@
     ../../modules/laptop/undervolt.nix
     ../../modules/boot/grub-opencore.nix
     ../../modules/desktop/steam.nix
-    #../../modules/server/whales.nix
+    ../../modules/server/ai-alt.nix
     ../../modules/desktop/appimage.nix
     #../../modules/desktop/virt.nix
     #../../modules/desktop/polkit.nix
@@ -160,7 +160,7 @@ services.flatpak.enable = true;
 
 networking.firewall = {
   enable = true;
-  allowedTCPPorts = [ 7070 47984 47989 47990 48010 4333 8080 ];
+  allowedTCPPorts = [ 7070 47984 47989 47990 48010 4333 8080 11434 ];
   allowedUDPPorts = [ 48100 48200 ];
   allowedUDPPortRanges = [
     { from = 47998; to = 48000; }
