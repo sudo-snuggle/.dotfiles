@@ -39,6 +39,8 @@
   "d /home/yasiru/Downloads 0755 1000 1000 -"
   "d /home/yasiru/Music 0755 1000 1000 -"
   "d /mnt/ext/torrents 0755 1000 1000 -"
+  "d /var/lib/telegram-downloader 0755 root root -"
+  "d /mnt/ext/telegram 0775 root users -"
   ];
 
   # Dedicated Docker network for media containers
@@ -509,6 +511,23 @@ pinchtube = {
         SYNC_USER1 = "user:password";
       };
     };
+
+    virtualisation.oci-containers.containers.telegram-downloader = {
+  image = "ghcr.io/botnick/telegram-media-downloader:latest";
+  autoStart = true;
+  ports = [
+    "410:3000"
+  ];
+  environment = {
+    TZ = "Asia/Colombo";
+    TGDL_DATA_DIR = "/app/data";
+    TGDL_DOWNLOADS_DIR = "/downloads";
+  };
+  volumes = [
+    "/var/lib/telegram-downloader:/app/data"
+    "/mnt/ext/telegram:/downloads"
+  ];
+};
 
   };
 }
