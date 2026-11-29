@@ -512,7 +512,7 @@ pinchtube = {
       };
     };
 
-    virtualisation.oci-containers.containers.telegram-downloader = {
+  telegram = {
   image = "ghcr.io/botnick/telegram-media-downloader:latest";
   autoStart = true;
   ports = [
