@@ -49,6 +49,9 @@
   #services.xserver.enable = true;
   #services.desktopManager.gnome.enable = true;
 
+
+  programs.niri.enable = true;
+
   # Sway Window Manager
   programs.sway = {
     enable = true;
