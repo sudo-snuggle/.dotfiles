@@ -118,9 +118,10 @@ services.flatpak.enable = true;
     # tailscale
     powertop
     # qbittorrent
-     bottles
+    # bottles
     # lutris
     pcmanfm-qt
+    nautilus
     gh
     #qutebrowser
     wlr-randr
