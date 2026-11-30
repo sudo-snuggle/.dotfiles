@@ -148,6 +148,9 @@ services.flatpak.enable = true;
 
     librewolf
     fladder
+noctalia
+    wl-clipboard
+    cliphist
   ];
 
 
