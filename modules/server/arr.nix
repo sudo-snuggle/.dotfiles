@@ -35,7 +35,7 @@ in
     qbittorrent = {
       image = "lscr.io/linuxserver/qbittorrent:latest";
       ports = [
-        "8080:8080"
+        "260:8080"
         "6881:6881"
         "6881:6881/udp"
       ];
