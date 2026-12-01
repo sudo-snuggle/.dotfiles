@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 let
   tz = "Asia/Colombo";
@@ -7,9 +7,13 @@ let
   dlRoot = "/home/yasiru/Downloads/arr";
   mediaRoot = "/mnt/ext/arr";
   dockerBase = "/home/yasiru/docker";
+  netName = "arr-net";
   dnsOpts = [
     "--dns=8.8.8.8"
     "--dns=1.1.1.1"
+  ];
+  netOpts = dnsOpts ++ [
+    "--network=${netName}"
   ];
 in
 {
@@ -31,6 +35,54 @@ in
     "d ${dockerBase}/jellyfin/cache 0775 yasiru users -"
   ];
 
+  systemd.services.arr-permissions = {
+    description = "Ensure ownership and read/write permissions for *arr directories";
+    after = [ "systemd-tmpfiles-setup.service" ];
+    requires = [ "systemd-tmpfiles-setup.service" ];
+    before = [
+      "docker-qbittorrent.service"
+      "docker-prowlarr.service"
+      "docker-radarr.service"
+      "docker-sonarr.service"
+      "docker-jellyfin.service"
+    ];
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+    };
+    script = ''
+      for dir in "${mediaRoot}" "${dlRoot}" "${dockerBase}"; do
+        if [ -e "$dir" ]; then
+          ${pkgs.coreutils}/bin/chown -R ${puid}:${pgid} "$dir"
+          ${pkgs.coreutils}/bin/chmod -R u+rwX,g+rwX "$dir"
+        fi
+      done
+    '';
+  };
+
+  systemd.services.docker-network-arr = {
+    description = "Ensure ${netName} Docker bridge network exists";
+    after = [ "docker.service" ];
+    requires = [ "docker.service" ];
+    before = [
+      "docker-qbittorrent.service"
+      "docker-prowlarr.service"
+      "docker-radarr.service"
+      "docker-sonarr.service"
+      "docker-jellyfin.service"
+    ];
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+    };
+    script = ''
+      ${pkgs.docker}/bin/docker network inspect ${netName} >/dev/null 2>&1 || \
+        ${pkgs.docker}/bin/docker network create ${netName}
+    '';
+  };
+
   virtualisation.oci-containers.containers = {
     qbittorrent = {
       image = "lscr.io/linuxserver/qbittorrent:latest";
@@ -49,7 +101,10 @@ in
         PGID = pgid;
         WEBUI_PORT = "8080";
       };
-      extraOptions = dnsOpts;
+      extraOptions = netOpts;
+      dnsOpts = [
+  "--dns=1.1.1.1"
+];
     };
 
     prowlarr = {
@@ -65,7 +120,7 @@ in
         PUID = puid;
         PGID = pgid;
       };
-      extraOptions = dnsOpts;
+      extraOptions = netOpts;
     };
 
     radarr = {
@@ -83,7 +138,7 @@ in
         PUID = puid;
         PGID = pgid;
       };
-      extraOptions = dnsOpts;
+      extraOptions = netOpts;
     };
 
     sonarr = {
@@ -101,7 +156,7 @@ in
         PUID = puid;
         PGID = pgid;
       };
-      extraOptions = dnsOpts;
+      extraOptions = netOpts;
     };
 
     jellyfin = {
@@ -120,7 +175,7 @@ in
         PUID = puid;
         PGID = pgid;
       };
-      extraOptions = dnsOpts;
+      extraOptions = netOpts;
     };
   };
 }
