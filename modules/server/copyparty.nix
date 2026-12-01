@@ -339,7 +339,7 @@
 
     open-webui = {
       image = "ghcr.io/open-webui/open-webui:main";
-      autoStart = true;3000
+      autoStart = true;
       ports = [ "320:8080" ];
       volumes = [
         "/home/yasiru/docker/open-webui/data:/app/backend/data"
