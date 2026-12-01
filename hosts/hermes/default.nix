@@ -16,7 +16,8 @@
     ../../modules/server/lid-off.nix
     ../../modules/server/copyparty.nix
     ../../modules/server/ai.nix
-    ../../modules/server/ap.nix
+    ../../modules/server/arr.nix
+    ../../modules/server/ai.nix
     ../../modules/server/printing.nix
     ../../modules/server/timer.nix
     ../../modules/laptop/tlp-server.nix

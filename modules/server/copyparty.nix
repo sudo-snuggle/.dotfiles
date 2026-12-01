@@ -120,7 +120,7 @@
         "130:3923"
       ];
       volumes = [
-"/home/yasiru/Documents:/w/Documents:rw"
+        "/home/yasiru/Documents:/w/Documents:rw"
         "/home/yasiru/Downloads:/w/Downloads:rw"
         "/home/yasiru/Music:/w/Music:rw"
         "/home/yasiru/Pictures:/w/Pictures:rw"
@@ -151,27 +151,6 @@
       ];
     };
 
-    jellyfin = {
-      image = "jellyfin/jellyfin:latest";
-      ports = [
-        "170:8096"
-      ];
-      volumes = [
-        "/home/yasiru/docker/jellyfin/config:/config"
-        "/home/yasiru/docker/jellyfin/cache:/cache"
-        "/home/yasiru/Videos/avg:/media:rw"
-        "/home/yasiru/Videos/360:/360:rw"
-        "/home/yasiru/Videos/channels:/channels:rw"
-        "/mnt/ext/movies:/movies:rw"
-          "/mnt/ext/music-vid:/music:rw"
-            "/mnt/ext/tv:/tv:rw"
-      ];
-      environment = {
-        PUID = "1000";
-        PGID = "1000";
-        TZ = "Asia/Colombo";
-      };
-    };
 
     syncthing = {
       image = "syncthing/syncthing:latest";
@@ -315,91 +294,7 @@
       ];
     };
 
-    lidarr = {
-      image = "lscr.io/linuxserver/lidarr:latest";
-      autoStart = false;
-      ports = [ "8686:8686" ];
-      environment = {
-        PUID = "1000";
-        PGID = "1000";
-        TZ = "Asia/Colombo";
-      };
-      volumes = [
-        "/home/yasiru/docker/lidarr/config:/config"
-        "/home/yasiru/Downloads:/Downloads"
-        "/home/yasiru/Music:/Music"
-      ];
-    };
 
-    siyuan = {
-      image = "b3log/siyuan:latest";
-      autoStart = false;
-      ports = [ "6806:6806" ];
-      environment = {
-        TZ = "Asia/Colombo";
-        PUID = "1000";
-        PGID = "1000";
-        SIYUAN_ACCESS_AUTH_CODE = "change-this-to-your-password";
-        SIYUAN_WORKSPACE = "/siyuan/workspace";
-      };
-      volumes = [
-        "/home/yasiru/docker/siyuan/workspace:/siyuan/workspace"
-      ];
-    };
-
-    qbittorrent = {
-      image = "lscr.io/linuxserver/qbittorrent:latest";
-      autoStart = false;
-      ports = [
-        "260:8080"
-        "6881:6881"
-        "6881:6881/udp"
-      ];
-      environment = {
-        PUID = "1000";
-        PGID = "1000";
-        TZ = "Asia/Colombo";
-        WEBUI_PORT = "8080";
-      };
-      volumes = [
-        "/home/yasiru/docker/qbittorrent/config:/config"
-        "/home/yasiru/Downloads:/Downloads"
-        "/home/yasiru/Music:/Music"
-        "/mnt/ext:/hdd"
-      ];
-    };
-
-    nextcloud_db = {
-      image = "postgres:15-alpine";
-      autoStart = false;
-      extraOptions = [ "--network=nextcloud-net" ];
-      environment = {
-        POSTGRES_DB = "nextcloud";
-        POSTGRES_USER = "nextcloud";
-        POSTGRES_PASSWORD = "local_database_password_change_me";
-      };
-      volumes = [
-        "/home/yasiru/docker/nextcloud/db:/var/lib/postgresql/data"
-      ];
-    };
-
-    nextcloud = {
-      image = "nextcloud:apache";
-      autoStart = false;
-      ports = [ "6060:80" ];
-      extraOptions = [ "--network=nextcloud-net" ];
-      environment = {
-        POSTGRES_HOST = "nextcloud_db";
-        POSTGRES_DB = "nextcloud";
-        POSTGRES_USER = "nextcloud";
-        POSTGRES_PASSWORD = "local_database_password_change_me";
-        OVERWRITEPROTOCOL = "http";
-      };
-      volumes = [
-        "/home/yasiru/docker/nextcloud/data:/var/www/html"
-      ];
-      dependsOn = [ "nextcloud_db" ];
-    };
 
     selkies = {
       image = "lscr.io/linuxserver/baseimage-selkies:ubuntunoble";
@@ -426,7 +321,7 @@
 
     ytptube = {
       image = "ghcr.io/arabcoders/ytptube:latest";
-      autoStart = true;
+      autoStart = false;
       user = "1000:1000";
       ports = [ "270:8081" ];
       volumes = [
@@ -444,7 +339,7 @@
 
     open-webui = {
       image = "ghcr.io/open-webui/open-webui:main";
-      autoStart = true;
+      autoStart = true;3000
       ports = [ "320:8080" ];
       volumes = [
         "/home/yasiru/docker/open-webui/data:/app/backend/data"
