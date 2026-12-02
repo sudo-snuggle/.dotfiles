@@ -102,9 +102,7 @@ in
         WEBUI_PORT = "8080";
       };
       extraOptions = netOpts;
-      dnsOpts = [
-  "--dns=1.1.1.1"
-];
+
     };
 
     prowlarr = {
@@ -167,8 +165,9 @@ in
       volumes = [
         "${dockerBase}/jellyfin/config:/config"
         "${dockerBase}/jellyfin/cache:/cache:rw"
-        "${mediaRoot}/movies:${mediaRoot}/movies:ro"
-        "${mediaRoot}/tv-shows:${mediaRoot}/tv-shows:ro"
+        "${mediaRoot}/movies:${mediaRoot}/movies:rw"
+        "${mediaRoot}/tv-shows:${mediaRoot}/tv-shows:rw"
+        "/mnt/ext/music-vid:/music-vid:rw"
       ];
       environment = {
         TZ = tz;
