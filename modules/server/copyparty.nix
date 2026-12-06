@@ -407,22 +407,28 @@ pinchtube = {
       };
     };
 
-  telegram = {
-  image = "ghcr.io/botnick/telegram-media-downloader:latest";
-  autoStart = true;
-  ports = [
-    "410:3000"
-  ];
-  environment = {
-    TZ = "Asia/Colombo";
-    TGDL_DATA_DIR = "/app/data";
-    TGDL_DOWNLOADS_DIR = "/downloads";
-  };
-  volumes = [
-    "/var/lib/telegram-downloader:/app/data"
-    "/mnt/ext/telegram:/downloads"
-  ];
-};
+ telegram = {
+      image = "lscr.io/linuxserver/telegram:latest";
+      hostname = "server-telegram";
+      autoStart = true;
+      ports = [
+        "3000:3000"
+        "3001:3001"
+      ];
+      volumes = [
+        "/home/yasiru/docker/telegram/config:/config"
+        "/mnt/ext/telegram:/downloads"
+      ];
+      environment = {
+        PUID = "1000";
+        PGID = "100";
+        TZ = "Asia/Colombo";
+      };
+      extraOptions = [
+        "--shm-size=1gb"
+      ];
+    };
 
   };
 }
+"/mnt/ext/telegram:/downloads"
