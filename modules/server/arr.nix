@@ -171,7 +171,7 @@ in
         "${mediaRoot}/movies:${mediaRoot}/movies:rw"
         "${mediaRoot}/tv-shows:${mediaRoot}/tv-shows:rw"
         "/mnt/ext/music-vid:/music-vid:rw"
-        "/mnt/ext/telegram:/downloads"
+        "/mnt/ext/telegram:/telegram"
       ];
       environment = {
         TZ = tz;
