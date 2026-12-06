@@ -26,6 +26,8 @@ in
     "d ${mediaRoot} 0775 yasiru users -"
     "d ${mediaRoot}/movies 0775 yasiru users -"
     "d ${mediaRoot}/tv-shows 0775 yasiru users -"
+    "d ${mediaRoot}/telegram 0775 yasiru users -"
+    
     # Container configs & cache on SSD
     "d ${dockerBase}/qbittorrent/config 0775 yasiru users -"
     "d ${dockerBase}/prowlarr/config 0775 yasiru users -"
@@ -169,6 +171,7 @@ in
         "${mediaRoot}/movies:${mediaRoot}/movies:rw"
         "${mediaRoot}/tv-shows:${mediaRoot}/tv-shows:rw"
         "/mnt/ext/music-vid:/music-vid:rw"
+        "/mnt/ext/telegram:/downloads"
       ];
       environment = {
         TZ = tz;
