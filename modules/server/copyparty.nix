@@ -426,6 +426,7 @@ pinchtube = {
       };
       extraOptions = [
         "--shm-size=1gb"
+        "--device=/dev/dri"
       ];
     };
 
