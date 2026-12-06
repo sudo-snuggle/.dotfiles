@@ -159,7 +159,7 @@
   jellyfin-media-player
   nwg-launchers
   distrobox
-  librewolf
+  librewolf #11
 
   # Python environment for ~/.dotfiles/Music scripts
   (python3.withPackages (ps: with ps; [
