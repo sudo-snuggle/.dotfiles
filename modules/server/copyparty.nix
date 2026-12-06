@@ -431,4 +431,3 @@ pinchtube = {
 
   };
 }
-"/mnt/ext/telegram:/downloads"
