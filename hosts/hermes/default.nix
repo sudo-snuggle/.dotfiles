@@ -159,6 +159,7 @@
   jellyfin-media-player
   nwg-launchers
   distrobox
+  librewolf
 
   # Python environment for ~/.dotfiles/Music scripts
   (python3.withPackages (ps: with ps; [
@@ -212,19 +213,24 @@
   memoryPercent = 60; # Allows up to 2 
 };
 
-
-
-  fileSystems."/mnt/ext" = {
+fileSystems."/mnt/ext" = {
     device = "/dev/disk/by-uuid/7528885a-e4a8-4f29-a515-ceed08c00a87";
     fsType = "ext4";
     options = [
       "defaults"
       "nofail"
       "x-systemd.automount"
-      "x-systemd.idle-timeout=10min"
     ];
   };
 
+
+  systemd.services.hd-idle = {
+    description = "External HD spin down daemon";
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig = {
+      ExecStart = "${pkgs.hd-idle}/bin/hd-idle -i 600";
+    };
+  };
 
 security.sudo.extraRules = [
     {

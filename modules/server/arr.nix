@@ -91,6 +91,7 @@ in
         "6881:6881"
         "6881:6881/udp"
       ];
+      autoStart = false;
       volumes = [
         "${dockerBase}/qbittorrent/config:/config"
         "${dlRoot}:${dlRoot}:rw"
