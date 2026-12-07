@@ -148,7 +148,9 @@ services.flatpak.enable = true;
 
     librewolf
     fladder
-noctalia
+
+
+    noctalia
     wl-clipboard
     cliphist
   ];
@@ -158,6 +160,8 @@ noctalia
 
   # Enable the Virtual KMS display driver
   boot.kernelModules = [ "vkms" ];
+
+  services.input-remapper.enable = true;
 
   # ---------- gamemode (proteus only in original) ----------
   programs.gamemode.enable = true;
