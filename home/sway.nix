@@ -137,8 +137,8 @@
         "Ctrl+y" = "exec bash -c 'wtype -M ctrl l -m ctrl && wtype -M ctrl c -m ctrl && sleep 0.2 && mpv \"$(wl-paste)\"'";
 
         # Tablet pad buttons
-        "F13" = "workspace prev";
-        "F14" = "workspace next";
+        "F14" = "workspace prev";
+        "F16" = "workspace next";
 
         # F9: Toggle SLT Fiber / Dialog 4G
         # (NetworkManager nmcli connection toggle kept for reference; iwctl variant below)
